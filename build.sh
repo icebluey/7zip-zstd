@@ -19,7 +19,8 @@ cd ../ && rm -fr asm
 git clone https://github.com/mcmilk/7-Zip-zstd.git
 
 cd 7-Zip-zstd/CPP/7zip/Bundles/Alone2
-make CC="gcc" CXX="g++" LDFLAGS="-static -no-pie" -j$(( $(nproc) > 1 ? $(nproc) - 1 : 1 )) -f makefile.gcc IS_X64=1 USE_ASM=1 MY_ASM=uasm
+#make CC="gcc" CXX="g++" LDFLAGS="-static -no-pie" -j$(( $(nproc) > 1 ? $(nproc) - 1 : 1 )) -f makefile.gcc IS_X64=1 USE_ASM=1 MY_ASM=uasm
+make CC="gcc" CXX="g++" LDFLAGS="-static-pie" -j$(( $(nproc) > 1 ? $(nproc) - 1 : 1 )) -f makefile.gcc IS_X64=1 USE_ASM=1 MY_ASM=uasm
 sleep 1
 rm -fr /tmp/_out
 mkdir /tmp/_out
