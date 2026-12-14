@@ -11,7 +11,7 @@ _tmp_dir="$(mktemp -d)"
 cd "${_tmp_dir}"
 
 mkdir asm && cd asm
-wget -q -c -t 9 -T 9 'https://github.com/Terraspace/UASM/releases/download/v2.57r/uasm257_linux64.zip'
+wget -c -t 9 -T 9 'https://github.com/Terraspace/UASM/releases/download/v2.62/uasm262_linux64.zip'
 unzip uasm*.zip
 install -v -m 0755 uasm /usr/bin/
 cd ../ && rm -fr asm
