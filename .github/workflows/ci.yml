@@ -13,8 +13,8 @@ jobs:
           sudo apt autoremove --purge -y needrestart || true
           sudo apt install -y bash wget curl openssl
           sudo ln -svf bash /bin/sh
-          sudo wget https://raw.githubusercontent.com/icebluey/docker/refs/heads/master/scripts/clean-os.sh -O /tmp/clean-os.sh
-          sudo bash /tmp/clean-os.sh
+          sudo wget https://raw.githubusercontent.com/icebluey/docker/refs/heads/master/scripts/clean-os2.sh -O /tmp/clean-os2.sh
+          sudo bash /tmp/clean-os2.sh
           sudo wget https://raw.githubusercontent.com/icebluey/docker/refs/heads/master/install/ubuntu/install-for-docker.sh -O /tmp/install-for-docker.sh
           sudo bash /tmp/install-for-docker.sh
           sudo wget https://raw.githubusercontent.com/icebluey/docker/refs/heads/master/install/ubuntu/install-docker.sh -O /tmp/install-docker.sh
@@ -40,5 +40,5 @@ jobs:
       - name: Delete
         run: |
           sed -e "/^_release_ver=/d" -i $GITHUB_ENV
-          sudo rm -fr /tmp/_output
+          sudo rm -fr /tmp/_out
 
